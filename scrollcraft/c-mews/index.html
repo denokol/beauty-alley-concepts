@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beauty Alley London · The Mews</title>
+<meta name="description" content="Walk down Beauty Alley: four painted London shopfronts full of branded beauty, brand new and sealed, from £3.31.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='1' y='7' width='30' height='18' rx='3' fill='%23FDFDFB' stroke='%231C1B2E' stroke-width='2'/><text x='16' y='20' font-family='sans-serif' font-weight='900' font-size='9' text-anchor='middle' fill='%231C1B2E'>BA</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  :root {
+    --sc-canvas: #FBF0EC; --sc-surface: #FFFFFF;
+    --sc-ink: #1C1B2E;    --sc-ink-soft: #545169;
+    --sc-accent: #2443D6; --sc-accent-ink: #FFFFFF;
+    --sc-font-display: "Archivo", system-ui, sans-serif;
+    --sc-font-text: "Archivo", system-ui, sans-serif;
+    --sc-shadow-color: 250 30% 20%;
+    --enamel: #FDFDFB;
+    --sky: #CFE3F1;
+  }
+  body { font-stretch: 100%; }
+  .wide { font-stretch: 125%; font-weight: 850; letter-spacing: .01em; text-transform: uppercase; }
+  .sc-display { font-stretch: 112%; font-weight: 800; letter-spacing: -0.02em; line-height: .95; }
+  .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  [hidden] { display: none !important; }
+
+  /* enamel plaque, the street-sign idiom every label on the site uses */
+  .plaque { display: inline-grid; justify-items: center; background: var(--enamel); color: var(--sc-ink); border-radius: 6px; padding: 6px 12px;
+    box-shadow: inset 0 0 0 2px var(--enamel), inset 0 0 0 4px var(--sc-ink), 0 2px 4px hsl(250 30% 20% / .18), 0 8px 18px -6px hsl(250 30% 20% / .25); }
+  .plaque__name { font-stretch: 125%; font-weight: 850; text-transform: uppercase; line-height: 1; letter-spacing: .02em; }
+  .plaque__dist { font-weight: 700; color: var(--sc-accent); text-transform: uppercase; letter-spacing: .16em; line-height: 1; border-top: 2px solid var(--sc-accent); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 1.5em; border-radius: 999px; border: 0; background: var(--sc-accent); color: #fff;
+    font-weight: 750; font-stretch: 110%; text-decoration: none; cursor: pointer; transition: transform 140ms var(--sc-ease-out), background-color 160ms var(--sc-ease-out); }
+  .btn:active { transform: scale(.97); }
+  @media (hover: hover) and (pointer: fine) { .btn:hover { background: #1832B0; } }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+  .add { min-height: 44px; padding: 0 1.1em; border-radius: 999px; border: 2px solid var(--sc-ink); background: var(--enamel); color: var(--sc-ink); font-weight: 750; cursor: pointer; font-stretch: 105%;
+    transition: background-color 150ms var(--sc-ease-out), color 150ms var(--sc-ease-out), transform 140ms var(--sc-ease-out); }
+  .add:active { transform: scale(.96); }
+  @media (hover: hover) and (pointer: fine) { .add:hover { background: var(--sc-ink); color: var(--enamel); } }
+  .add.is-added { background: var(--sc-accent); border-color: var(--sc-accent); color: #fff; }
+
+  /* ---------------- nav: the index of shopfronts, as street signs ---------------- */
+  .nav { position: fixed; z-index: 60; top: 14px; left: var(--sc-gutter); right: var(--sc-gutter); display: flex; align-items: flex-start; gap: 10px; pointer-events: none; }
+  .nav > * { pointer-events: auto; }
+  .nav .logo { text-decoration: none; margin-right: auto; padding: 8px 16px 7px; }
+  .nav .logo .plaque__name { font-size: 1.05rem; }
+  .nav .logo .plaque__dist { font-size: .56rem; padding-top: 4px; margin-top: 4px; }
+  .idx { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .idx a { text-decoration: none; padding: 7px 12px; min-height: 40px; align-content: center; transition: transform 140ms var(--sc-ease-out); }
+  .idx a .plaque__name { font-size: .72rem; }
+  .idx a[aria-current="true"] { background: var(--sc-ink); color: var(--enamel); box-shadow: inset 0 0 0 2px var(--sc-ink), inset 0 0 0 4px var(--enamel), 0 8px 18px -6px hsl(250 30% 20% / .35); }
+  @media (hover: hover) and (pointer: fine) { .idx a:hover { transform: translateY(-2px); } }
+
+  /* ---------------- the paper bag: drop target and the bag button ---------------- */
+  .bag { position: fixed; z-index: 70; right: var(--sc-gutter); bottom: 16px; width: 92px; height: 104px; border: 0; padding: 0; background: none; cursor: pointer; transform-origin: 50% 100%; }
+  .bag svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 10px 12px hsl(30 40% 20% / .35)); }
+  .bag b { position: absolute; right: -6px; top: 18px; min-width: 28px; height: 28px; border-radius: 14px; background: var(--sc-accent); color: #fff; font-size: .86rem; display: grid; place-items: center; padding: 0 6px; font-variant-numeric: tabular-nums; }
+  .bag.hot { transform: scale(1.12) rotate(-3deg); }
+  .bag.rustle { animation: rustle 560ms var(--sc-ease-out); }
+  @keyframes rustle { 20% { transform: rotate(-6deg) scale(1.06); } 45% { transform: rotate(5deg); } 70% { transform: rotate(-2deg); } }
+  .bag:focus-visible { outline: 3px solid var(--sc-accent); outline-offset: 4px; border-radius: 8px; }
+  .ghost { position: fixed; z-index: 80; pointer-events: none; width: 120px; aspect-ratio: 1; border-radius: 6px; overflow: hidden; box-shadow: 0 24px 40px -10px hsl(250 30% 15% / .5); background: #fff; }
+  .ghost img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ---------------- 1 arrival ---------------- */
+  .hero .sc-stage { background: var(--sky); }
+  .scene { position: absolute; left: 50%; top: 50%; width: max(100vw, 177.78svh); height: max(100svh, 56.25vw); translate: -50% -50%; }
+  .street { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; transform-origin: 66% 60%; transform: scale(calc(1 + var(--sc-p, 0) * .22)); }
+  .basket { position: absolute; z-index: 4; right: 3vw; top: -2svh; width: clamp(160px, 17vw, 300px); max-width: none; transform-origin: 30% 0;
+    transform: translate3d(calc(var(--sc-p, 0) * 26vw), calc(var(--sc-p, 0) * -20svh), 0) scale(calc(1 + var(--sc-p, 0) * .5)); animation: sway 6s ease-in-out infinite alternate; }
+  @keyframes sway { from { rotate: -1.2deg; } to { rotate: 1.2deg; } }
+  .firstshop { position: absolute; z-index: 3; top: -12svh; height: 120svh; aspect-ratio: 1; left: 100%; max-width: none;
+    transform: translate3d(calc(-24% - var(--sc-p, 0) * 52%), 0, 0); box-shadow: -30px 0 60px -20px hsl(250 30% 15% / .35); }
+  .hero__sign { position: absolute; z-index: 5; left: var(--sc-gutter); top: 21svh; margin: 0; transform: translate3d(calc(var(--sc-p, 0) * -8vw), 0, 0); }
+  .hero__sign .plaque { padding: clamp(14px, 1.6vw, 26px) clamp(22px, 2.6vw, 44px) clamp(12px, 1.4vw, 22px); border-radius: 12px;
+    box-shadow: inset 0 0 0 4px var(--enamel), inset 0 0 0 8px var(--sc-ink), 0 4px 6px hsl(250 30% 20% / .2), 0 20px 40px -12px hsl(250 30% 20% / .4); }
+  .hero__sign .plaque__name { font-size: clamp(2.6rem, 1rem + 5.4vw, 6.8rem); }
+  .hero__sign .plaque__dist { font-size: clamp(.8rem, .5rem + .9vw, 1.5rem); padding-top: .4em; margin-top: .35em; width: 100%; text-align: center; }
+  .label { background: var(--enamel); color: var(--sc-ink); border-radius: 8px; padding: 16px 18px; box-shadow: var(--sc-e2); max-width: 22rem; }
+  .label dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; font-size: .9rem; }
+  .label dt { font-weight: 750; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--sc-ink-soft); align-self: center; }
+  .label dd { margin: 0; }
+  .label .t { font-stretch: 115%; font-weight: 800; font-size: 1.15rem; line-height: 1.1; margin: 0 0 10px; }
+  .hero__label { position: absolute; z-index: 6; left: var(--sc-gutter); bottom: 6svh; }
+  .hero__label p { margin: 0 0 12px; max-width: 30ch; line-height: 1.45; }
+  .hero__label a { font-weight: 750; color: var(--sc-accent); }
+
+  /* ---------------- 2 the walk (peak) ---------------- */
+  .walk .sc-stage { background: linear-gradient(to bottom, var(--sky) 0 55%, #b9b4ad 55%); }
+  .terrace { height: 100%; align-items: stretch; }
+  .terrace__lead { flex: 0 0 clamp(300px, 28vw, 460px); display: grid; align-content: center; padding: 0 var(--sc-gutter); }
+  .terrace__lead h2 { font-size: var(--sc-t-3xl); }
+  .terrace__lead p { color: var(--sc-ink-soft); max-width: 26ch; }
+  .shop { position: relative; flex: none; height: 100%; aspect-ratio: 1 / .8333; overflow: hidden; }
+  .shop__img { position: absolute; left: 0; top: -12svh; height: 120svh; width: auto; max-width: none; }
+  .shop__frame { position: absolute; left: 0; top: -12svh; height: 120svh; aspect-ratio: 1; }
+  .fascia { position: absolute; display: grid; place-items: center; color: #FFF6DC; font-stretch: 125%; font-weight: 850; text-transform: uppercase; letter-spacing: .08em;
+    text-shadow: 0 1px 0 hsl(40 60% 30% / .6), 0 -1px 0 hsl(0 0% 100% / .4); font-size: clamp(.8rem, 2.6svh, 1.9rem); line-height: 1; white-space: nowrap; }
+  .shop--pink .fascia, .shop--butter .fascia { color: #2A2433; text-shadow: 0 1px 0 hsl(0 0% 100% / .5); }
+  .window { position: absolute; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 4% 5%; padding: 4% 5% 3%; }
+  .window::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, hsl(0 0% 100% / .0) 20%, hsl(0 0% 100% / .22) 32%, hsl(0 0% 100% / 0) 44%, hsl(0 0% 100% / .12) 70%, hsl(0 0% 100% / 0) 80%); }
+  .obj { position: relative; display: grid; grid-template-rows: 1fr auto; gap: 4px; border: 0; padding: 0; background: none; cursor: grab; touch-action: pan-y; min-height: 0; color: var(--sc-ink); text-align: center; }
+  .obj__img { min-height: 0; border-radius: 3px; overflow: hidden; background: #fff; box-shadow: 0 8px 14px -6px hsl(250 30% 15% / .45); transition: transform 180ms var(--sc-ease-out), box-shadow 180ms var(--sc-ease-out); }
+  .obj__img img { width: 100%; height: 100%; object-fit: cover; }
+  .obj__tag { justify-self: center; background: var(--enamel); border-radius: 3px; padding: 2px 6px; font-size: clamp(.58rem, 1.25svh, .78rem); font-weight: 750; line-height: 1.2; font-variant-numeric: tabular-nums; box-shadow: 0 2px 4px hsl(250 30% 15% / .25); white-space: nowrap; }
+  @media (hover: hover) and (pointer: fine) { .obj:hover .obj__img { transform: translateY(-4px) rotate(-1.5deg); box-shadow: 0 16px 22px -8px hsl(250 30% 15% / .5); } }
+  .obj[aria-pressed="true"] .obj__img { outline: 3px solid var(--sc-accent); outline-offset: 2px; }
+  .obj.lifted { opacity: .25; }
+  .terrace__end { flex: 0 0 clamp(320px, 30vw, 480px); display: grid; align-content: center; gap: 16px; padding: 0 var(--sc-gutter); }
+  .terrace__end p { font-stretch: 110%; font-weight: 750; font-size: var(--sc-t-xl); line-height: 1.15; margin: 0; }
+  .walk__label { position: absolute; z-index: 8; left: var(--sc-gutter); bottom: 18px; width: min(22rem, calc(100vw - 150px)); }
+  .walk__label .add { margin-top: 12px; }
+  .hint { position: absolute; z-index: 8; right: calc(var(--sc-gutter) + 110px); bottom: 34px; background: var(--sc-ink); color: var(--enamel); padding: 8px 14px; border-radius: 999px; font-size: .8rem; font-weight: 650; }
+
+  /* ---------------- 3 brand board ---------------- */
+  .board { padding-block: clamp(5rem, 10vw, 9rem); }
+  .board__head { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sc-6); align-items: end; margin-bottom: var(--sc-7); }
+  .board__head h2 { font-size: var(--sc-t-3xl); }
+  .board__head p { margin: 0; color: var(--sc-ink-soft); max-width: 40ch; justify-self: end; }
+  .signs { display: flex; flex-wrap: wrap; gap: 14px 12px; list-style: none; margin: 0; padding: 0; }
+  .signs .plaque { padding: 10px 16px 8px; }
+  .signs .plaque__name { font-size: clamp(.9rem, .6rem + .9vw, 1.35rem); }
+  .signs .plaque__dist { font-size: .58rem; margin-top: 5px; padding-top: 4px; width: 100%; text-align: center; }
+  .signs li:nth-child(3n+2) .plaque { transform: rotate(-1.2deg); } .signs li:nth-child(4n+3) .plaque { transform: rotate(1deg); }
+  .facts { display: flex; flex-wrap: wrap; gap: var(--sc-8); margin-top: var(--sc-9); }
+  .facts div { display: grid; }
+  .facts b { font-stretch: 115%; font-weight: 850; font-size: var(--sc-t-3xl); line-height: 1; }
+  .facts div > span { color: var(--sc-ink-soft); margin-top: 6px; }
+  .facts small { align-self: end; color: var(--sc-ink-soft); }
+
+  /* ---------------- 4 close: your bag, set as a label ---------------- */
+  .close .sc-stage { background: url(assets/mews.webp) 70% 100% / cover; display: grid; grid-template-rows: 1fr auto; }
+  .close .sc-stage::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, hsl(12 60% 96% / .92) 0 38%, hsl(12 60% 96% / 0) 70%); }
+  .close__in { position: relative; z-index: 1; display: grid; align-content: center; padding: 10svh var(--sc-gutter) 0; }
+  .close .label { max-width: 30rem; padding: 26px 28px; border-radius: 12px; box-shadow: inset 0 0 0 3px var(--enamel), inset 0 0 0 6px var(--sc-ink), var(--sc-e3); }
+  .close .label .t { font-size: clamp(2rem, 1rem + 3vw, 3.4rem); }
+  .close .label ul { list-style: none; margin: 14px 0; padding: 12px 0; border-block: 2px solid var(--sc-ink); display: grid; gap: 6px; max-height: 26svh; overflow: auto; font-size: .92rem; }
+  .close .label li { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+  .close .label .row { display: flex; justify-content: space-between; align-items: baseline; font-weight: 800; font-stretch: 110%; font-size: 1.3rem; margin-bottom: 14px; }
+  .note { font-size: .8rem; color: var(--sc-ink-soft); min-height: 1.2em; margin: 10px 0 0; }
+  .foot { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; padding: 16px var(--sc-gutter) 18px; background: var(--sc-ink); color: var(--enamel); font-size: .8rem; padding-right: calc(var(--sc-gutter) + 110px); }
+  .foot p { margin: 0; } .foot a { color: inherit; }
+
+  /* ---------------- drawer ---------------- */
+  .dscrim { position: fixed; inset: 0; z-index: 90; background: hsl(250 30% 10% / .4); opacity: 0; pointer-events: none; transition: opacity 240ms var(--sc-ease-out); }
+  .drawer { position: fixed; z-index: 91; right: 12px; bottom: 12px; top: 12px; width: min(420px, calc(100vw - 24px)); display: grid; grid-template-rows: auto 1fr auto; background: var(--enamel); border-radius: 14px;
+    box-shadow: inset 0 0 0 3px var(--enamel), inset 0 0 0 6px var(--sc-ink), var(--sc-e3); transform: translate3d(0, 0, 0) scale(.96); opacity: 0; visibility: hidden;
+    transition: transform 260ms var(--sc-ease-out), opacity 200ms var(--sc-ease-out), visibility 0s 260ms; }
+  .bag-open .dscrim { opacity: 1; pointer-events: auto; }
+  .bag-open .drawer { transform: none; opacity: 1; visibility: visible; transition: transform 260ms var(--sc-ease-out), opacity 200ms var(--sc-ease-out); }
+  .drawer header { display: flex; justify-content: space-between; align-items: center; padding: 20px 22px 14px; border-bottom: 2px solid var(--sc-ink); margin: 0 10px; }
+  .drawer h2 { margin: 0; font-stretch: 120%; font-weight: 850; text-transform: uppercase; font-size: 1.2rem; }
+  .x { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--sc-ink); background: none; cursor: pointer; font-size: 1.2rem; color: var(--sc-ink); }
+  .lines { list-style: none; margin: 0; padding: 6px 22px; overflow: auto; }
+  .lines li { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--sc-hairline); font-size: .9rem; }
+  .lines img { width: 56px; height: 56px; object-fit: cover; border-radius: 4px; }
+  .qty { display: flex; gap: 6px; align-items: center; margin-top: 4px; }
+  .qty button { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--sc-ink); background: none; cursor: pointer; color: var(--sc-ink); }
+  .empty { padding: 30px 0; text-align: center; color: var(--sc-ink-soft); display: block !important; }
+  .drawer footer { padding: 14px 22px 22px; border-top: 2px solid var(--sc-ink); margin: 0 10px; display: grid; gap: 10px; }
+  .drawer footer .row { display: flex; justify-content: space-between; font-weight: 800; font-size: 1.2rem; }
+
+  @media (max-width: 860px) {
+    .nav { flex-wrap: wrap; top: 10px; }
+    .nav .logo .plaque__name { font-size: .86rem; }
+    .idx { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+    .idx a { padding: 5px 9px; min-height: 34px; flex: none; }
+    .idx a .plaque__name { font-size: .6rem; }
+    .scene { width: max(100vw, 56.25svh); height: max(100svh, 177.78vw); }
+    .street { content: url(assets/mews-m.webp); transform-origin: 50% 55%; }
+    .firstshop { top: 30svh; height: 75svh; transform: translate3d(calc(-14% - var(--sc-p, 0) * 40%), 0, 0); }
+    .hero__sign { top: 15svh; }
+    .hero__sign .plaque__name { font-size: clamp(1.9rem, 10vw, 3rem); }
+    .basket { width: 34vw; right: -4vw; top: 6svh; }
+    .hero__label { right: var(--sc-gutter); bottom: 3svh; }
+    .hero__label.label { max-width: none; margin-right: 96px; padding: 12px 14px; }
+    .hero__label p { font-size: .88rem; }
+    .terrace__lead { flex-basis: 82vw; }
+    .shop { aspect-ratio: auto; width: 80svh; }
+    .shop__img, .shop__frame { top: 13svh; height: 80svh; }
+    .walk__label { bottom: 12px; width: calc(100vw - 2 * var(--sc-gutter) - 100px); padding: 12px 14px; }
+    .walk__label dl { font-size: .8rem; }
+    .walk__label .t { font-size: 1rem; margin-bottom: 6px; }
+    .hint { display: none; }
+    .board__head { grid-template-columns: 1fr; }
+    .board__head p { justify-self: start; }
+    .bag { width: 72px; height: 82px; bottom: 12px; }
+    .close .sc-stage::before { background: linear-gradient(180deg, hsl(12 60% 96% / .94) 0 60%, hsl(12 60% 96% / .4)); }
+    .close__in { padding-top: 12svh; align-content: start; }
+    .foot { padding-right: 96px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .street, .basket, .firstshop, .hero__sign { transform: none !important; animation: none; }
+    .bag.rustle { animation: none; }
+  }
+</style>
+</head>
+<body>
+<span data-sc-progress></span>
+
+<header class="nav">
+  <a class="plaque logo" href="#top" aria-label="Beauty Alley London, home"><span class="plaque__name">Beauty Alley</span><span class="plaque__dist">London</span></a>
+  <nav aria-label="Shopfronts"><ul class="idx" data-idx></ul></nav>
+</header>
+
+<button class="bag" type="button" data-open-bag aria-haspopup="dialog" aria-label="Your bag, 0 items">
+  <svg viewBox="0 0 92 104" aria-hidden="true">
+    <path d="M30 30 C30 6 62 6 62 30" fill="none" stroke="#7a5a3a" stroke-width="4" stroke-linecap="round"/>
+    <path d="M10 28 H82 L88 102 H4 Z" fill="#C89B6A"/>
+    <path d="M10 28 H82 L83 38 H9 Z" fill="#B88A5A"/>
+    <rect x="20" y="52" width="52" height="28" rx="4" fill="#FDFDFB" stroke="#1C1B2E" stroke-width="2.5"/>
+    <text x="46" y="65" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="9" font-stretch="125%" fill="#1C1B2E">BEAUTY</text>
+    <text x="46" y="75" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="9" font-stretch="125%" fill="#1C1B2E">ALLEY</text>
+  </svg>
+  <b data-count>0</b>
+</button>
+
+<main id="top">
+  <!-- 1 · CHARM: the mews, the sign on the wall, the first shopfront already in view. -->
+  <section class="hero" data-sc-act="pin" data-sc-span="1.7">
+    <div data-sc-stage>
+      <div class="scene" aria-hidden="true"><img class="street" src="assets/mews.webp" width="1920" height="1080" alt=""></div>
+      <img class="firstshop" src="assets/pink.webp" alt="" aria-hidden="true">
+      <img class="basket" src="assets/basket.webp" alt="" aria-hidden="true">
+      <h1 class="hero__sign"><span class="plaque"><span class="plaque__name">Beauty Alley</span><span class="plaque__dist">London</span></span><span class="vh">: branded beauty from four little London shopfronts</span></h1>
+      <div class="label hero__label" data-sc-cue="0 0.8 0 0.15">
+        <p>Twenty-four branded beauty pieces in four painted shops. Brand new, sealed, from £3.31.</p>
+        <a href="#walk">Walk the alley</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · DELIGHT: the walk. A sideways stroll past four shopfronts; pick things out of the windows. -->
+  <section id="walk" class="walk" data-sc-act="pan" data-sc-span="5.6">
+    <div data-sc-stage>
+      <div class="terrace" data-sc-pan="0" data-terrace>
+        <div class="terrace__lead">
+          <h2 class="sc-display">Four shops.<br>One alley.</h2>
+          <p>Pick anything out of a window and drop it in the bag. Or tap it for its label.</p>
+        </div>
+      </div>
+      <div class="label walk__label" aria-live="polite" data-label></div>
+      <div class="hint" aria-hidden="true" data-hint>Drag a product into the bag</div>
+    </div>
+  </section>
+
+  <!-- 3 · TRUST: plain enamel signs. Quiet after the colour. -->
+  <section class="board" data-sc-act="flow">
+    <div class="sc-wrap">
+      <div class="board__head" data-sc-in>
+        <h2 class="sc-display">Who lives on the alley.</h2>
+        <p>Every brand here is the real thing: authentic, brand new and sealed. We buy surplus and end-of-line stock and pass the difference on.</p>
+      </div>
+      <ul class="signs" data-signs data-sc-in data-sc-stagger="30"></ul>
+      <div class="facts" data-sc-in>
+        <div><b><span data-sc-count="0 735">735</span></b><span>buyer reviews</span></div>
+        <div><b><span data-sc-count="0 100">100</span>%</b><span>positive</span></div>
+        <div><b><span data-sc-count="0 283">283</span></b><span>orders sent</span></div>
+        <small>From our eBay shop, December 2026</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · SATISFACTION: the close is a label too. -->
+  <section class="close" data-sc-act="pin" data-sc-span="1.15">
+    <div data-sc-stage>
+      <div class="close__in">
+        <div class="label" data-sc-cue="0 1 0 0">
+          <p class="t">Your bag.</p>
+          <dl><dt>Pieces</dt><dd data-c-n>0</dd><dt>Shops</dt><dd data-c-shops>None yet</dd></dl>
+          <ul data-c-lines></ul>
+          <div class="row"><span>Total</span><span data-c-total>£0.00</span></div>
+          <button class="btn" type="button" data-checkout>Your bag</button>
+          <p class="note" role="status" data-note></p>
+        </div>
+      </div>
+      <footer class="foot">
+        <p><b>Beauty Alley London</b>. Authentic beauty, brand new and sealed.</p>
+        <p><a href="https://www.ebay.co.uk/usr/rolanda14" rel="noopener">Our eBay shop</a></p>
+        <p>Design concept B, December 2026. Prices from the live eBay listings.</p>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<div class="dscrim" data-close-bag></div>
+<aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="bt" data-drawer>
+  <header><h2 id="bt">Your bag</h2><button class="x" type="button" data-close-bag aria-label="Close">×</button></header>
+  <ul class="lines" data-lines></ul>
+  <footer>
+    <div class="row"><span>Total</span><span data-total>£0.00</span></div>
+    <button class="btn" type="button" data-go>Checkout</button>
+    <p class="note" role="status" data-dnote></p>
+  </footer>
+</aside>
+
+<script src="scrollcraft.js"></script>
+<script src="products.js"></script>
+<script src="bag.js"></script>
+<script>
+(function () {
+  var P = window.BA_PRODUCTS, byId = {}; P.forEach(function (p) { byId[p.id] = p; });
+  var bag = new BABag('mews', P), money = BABag.money, root = document.documentElement;
+  var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // shopfronts: image, measured window box and fascia box (% of the square elevation)
+  var SHOPS = [
+    { id: 'skin', name: 'Skin Row', img: 'pink', win: [23.5, 31.5, 59, 71.5], fascia: [17, 21, 61, 29], ids: ['superc', 'clinique', 'papaya', 'licorne', 'bueno', 'veggie'] },
+    { id: 'makeup', name: 'Make-up Mews', img: 'mint', win: [15.5, 25.5, 58, 70], fascia: [6, 10, 92, 19], ids: ['eyeko', 'glowdrops', 'comet', 'wandtrio', 'brow', 'liptrio'] },
+    { id: 'hairbody', name: 'Hair & Body Yard', img: 'cobalt', win: [14.5, 29.5, 59.5, 69.5], fascia: [6, 11.5, 94, 24], ids: ['crmask', 'bba', 'byron', 'gilchrist', 'lipmask', 'hydrophil'] },
+    { id: 'sets', name: 'Sets Court', img: 'butter', win: [16.5, 33, 65, 73.5], fascia: [8, 20, 95, 30], ids: ['bundle60', 'skimono', 'lancaster', 'monu', 'foundation', 'liner'] }
+  ];
+  var shopOf = {}; SHOPS.forEach(function (s) { s.ids.forEach(function (id) { shopOf[id] = s; }); });
+  var box = function (b) { return 'left:' + b[0] + '%;top:' + b[1] + '%;width:' + (b[2] - b[0]) + '%;height:' + (b[3] - b[1]) + '%'; };
+
+  var terrace = document.querySelector('[data-terrace]');
+  terrace.insertAdjacentHTML('beforeend', SHOPS.map(function (s) {
+    return '<section class="shop shop--' + s.img + '" id="shop-' + s.id + '" aria-label="' + esc(s.name) + '">' +
+      '<img class="shop__img" src="assets/' + s.img + '.webp" alt="" width="1400" height="1400">' +
+      '<div class="shop__frame"><p class="fascia" style="' + box(s.fascia) + ';margin:0">' + esc(s.name) + '</p>' +
+      '<div class="window" style="' + box(s.win) + '">' + s.ids.map(function (id) {
+        var p = byId[id];
+        return '<button class="obj" type="button" data-obj="' + id + '" aria-pressed="false" aria-label="' + esc(p.brand + ' ' + p.name + ', ' + money(p.price)) + '">' +
+          '<span class="obj__img"><img src="assets/p/' + id + '.webp" alt="" draggable="false"></span><span class="obj__tag">' + money(p.price) + '</span></button>';
+      }).join('') + '</div></div></section>';
+  }).join('') + '<div class="terrace__end"><p>That is the end of the alley. Your bag is on the cobbles.</p><button class="btn" type="button" data-open-bag>Your bag</button></div>');
+
+  // index of shopfronts: jumps
+  var idx = document.querySelector('[data-idx]'), walk = document.getElementById('walk');
+  idx.innerHTML = SHOPS.map(function (s) { return '<li><a class="plaque" href="#shop-' + s.id + '" data-jump="' + s.id + '"><span class="plaque__name">' + esc(s.name) + '</span></a></li>'; }).join('');
+  function travel() { return Math.max(1, terrace.scrollWidth - innerWidth); }
+  function jumpTo(id) {
+    var el = document.getElementById('shop-' + id), x = el.offsetLeft - (innerWidth - el.offsetWidth) / 2;
+    var p = Math.min(1, Math.max(0, x / travel())), y = walk.offsetTop + p * (walk.offsetHeight - innerHeight);
+    if (reduce) { walk.scrollIntoView(); walk.querySelector('[data-sc-stage]').scrollLeft = el.offsetLeft; return; }
+    scrollTo({ top: y, behavior: 'smooth' });
+  }
+  idx.addEventListener('click', function (e) { var a = e.target.closest('[data-jump]'); if (!a) return; e.preventDefault(); jumpTo(a.dataset.jump); });
+
+  // the label: shows the shop you are standing in front of, or the product you picked
+  var label = document.querySelector('[data-label]'), selected = null, current = null;
+  function shopLabel(s) {
+    var ps = s.ids.map(function (id) { return byId[id]; }), lo = Math.min.apply(null, ps.map(function (p) { return p.price; }));
+    var brands = []; ps.forEach(function (p) { if (brands.indexOf(p.brand) < 0) brands.push(p.brand); });
+    label.innerHTML = '<p class="t">' + esc(s.name) + '</p><dl><dt>Pieces</dt><dd>' + ps.length + '</dd><dt>From</dt><dd>' + money(lo) + '</dd><dt>Brands</dt><dd>' + esc(brands.slice(0, 4).join(', ')) + (brands.length > 4 ? ' and more' : '') + '</dd></dl>';
+  }
+  function productLabel(p) {
+    label.innerHTML = '<p class="t">' + esc(p.name) + '</p><dl><dt>Brand</dt><dd>' + esc(p.brand) + '</dd><dt>Size</dt><dd>' + esc(p.size) + '</dd><dt>Price</dt><dd><b>' + money(p.price) + '</b></dd></dl>' +
+      '<button class="add" type="button" data-add="' + p.id + '">Add to bag</button>';
+    sync();
+  }
+  function select(id) {
+    selected = id;
+    document.querySelectorAll('[data-obj]').forEach(function (o) { o.setAttribute('aria-pressed', o.dataset.obj === id); });
+    productLabel(byId[id]);
+  }
+  function watch() {
+    var mid = innerWidth / 2, near = null;
+    var r = walk.getBoundingClientRect();
+    if (r.top < innerHeight && r.bottom > 0) {
+      SHOPS.forEach(function (s) { var b = document.getElementById('shop-' + s.id).getBoundingClientRect(); if (b.left < mid && b.right > mid) near = s; });
+    }
+    if (near !== current) {
+      current = near;
+      idx.querySelectorAll('a').forEach(function (a) { a.setAttribute('aria-current', !!near && a.dataset.jump === near.id); });
+      if (near && (!selected || shopOf[selected] !== near)) { selected = null; document.querySelectorAll('[data-obj]').forEach(function (o) { o.setAttribute('aria-pressed', 'false'); }); shopLabel(near); }
+      if (!near && !selected) shopLabel(SHOPS[0]);
+    }
+    requestAnimationFrame(watch);
+  }
+  shopLabel(SHOPS[0]); requestAnimationFrame(watch);
+
+  // brand board
+  var brands = []; P.forEach(function (p) { if (brands.indexOf(p.brand) < 0 && p.brand !== 'Beauty Alley') brands.push(p.brand); });
+  document.querySelector('[data-signs]').innerHTML = brands.map(function (b) {
+    var s = shopOf[P.filter(function (p) { return p.brand === b; })[0].id];
+    return '<li><span class="plaque"><span class="plaque__name">' + esc(b) + '</span><span class="plaque__dist">' + esc(s.name) + '</span></span></li>';
+  }).join('');
+
+  // ---- window to bag: the signature
+  var bagBtn = document.querySelector('.bag');
+  function fly(fromEl, id, startRect) {
+    var r = startRect || fromEl.getBoundingClientRect(), b = bagBtn.getBoundingClientRect();
+    bag.add(id);
+    if (reduce) return rustle();
+    var g = document.createElement('div'); g.className = 'ghost'; g.innerHTML = '<img src="assets/p/' + id + '.webp" alt="">';
+    var s = Math.min(r.width, r.height); g.style.width = s + 'px'; g.style.left = r.left + 'px'; g.style.top = r.top + 'px';
+    document.body.appendChild(g);
+    var dx = b.left + b.width / 2 - (r.left + s / 2), dy = b.top + b.height * .45 - (r.top + s / 2);
+    g.animate([{ transform: 'translate(0,0) rotate(0) scale(1)' }, { transform: 'translate(' + dx * .6 + 'px,' + (dy * .6 - 120) + 'px) rotate(-12deg) scale(.8)', offset: .55 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(8deg) scale(.2)', opacity: .4 }],
+      { duration: 620, easing: 'cubic-bezier(.3,.7,.3,1)' }).onfinish = function () { g.remove(); rustle(); };
+  }
+  function rustle() { bagBtn.classList.remove('rustle'); void bagBtn.offsetWidth; bagBtn.classList.add('rustle'); }
+
+  var drag = null;
+  document.addEventListener('pointerdown', function (e) {
+    var o = e.target.closest('[data-obj]'); if (!o || !fine || e.button !== 0) return;
+    drag = { o: o, id: o.dataset.obj, x: e.clientX, y: e.clientY, moved: false, g: null, rect: o.querySelector('.obj__img').getBoundingClientRect() };
+  });
+  document.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) > 6) {
+      drag.moved = true; document.querySelector('[data-hint]').hidden = true;
+      var g = drag.g = document.createElement('div'); g.className = 'ghost'; g.innerHTML = '<img src="assets/p/' + drag.id + '.webp" alt="">';
+      g.style.width = Math.min(drag.rect.width, drag.rect.height) * 1.15 + 'px'; document.body.appendChild(g); drag.o.classList.add('lifted');
+    }
+    if (drag.moved) {
+      var w = drag.g.offsetWidth; drag.g.style.left = (e.clientX - w / 2) + 'px'; drag.g.style.top = (e.clientY - w / 2) + 'px';
+      drag.g.style.transform = 'rotate(' + Math.max(-12, Math.min(12, dx / 20)) + 'deg)';
+      var b = bagBtn.getBoundingClientRect(); bagBtn.classList.toggle('hot', e.clientX > b.left - 30 && e.clientX < b.right + 30 && e.clientY > b.top - 30 && e.clientY < b.bottom + 30);
+    }
+  });
+  document.addEventListener('pointerup', function (e) {
+    if (!drag) return; var d = drag; drag = null;
+    if (!d.moved) return;
+    d.o.classList.remove('lifted');
+    var hot = bagBtn.classList.contains('hot'); bagBtn.classList.remove('hot');
+    if (hot) { bag.add(d.id); var g = d.g; g.animate([{ transform: g.style.transform }, { transform: 'scale(.2) translateY(60px)', opacity: .3 }], { duration: 260, easing: 'ease-out' }).onfinish = function () { g.remove(); rustle(); }; select(d.id); }
+    else { var r = d.rect, gg = d.g, gr = gg.getBoundingClientRect(); gg.animate([{ transform: gg.style.transform }, { transform: 'translate(' + (r.left - gr.left) + 'px,' + (r.top - gr.top) + 'px) scale(.85)' }], { duration: 300, easing: 'cubic-bezier(.3,.7,.3,1)' }).onfinish = function () { gg.remove(); }; }
+    d.o.dataset.justDragged = '1'; setTimeout(function () { delete d.o.dataset.justDragged; }, 50);
+  });
+
+  // ---- bag UI
+  function sync() {
+    document.querySelectorAll('[data-add]').forEach(function (b) { var q = bag.lines[b.dataset.add] || 0; b.classList.toggle('is-added', q > 0); b.textContent = q ? 'In the bag · ' + q : 'Add to bag'; });
+  }
+  function paint() {
+    var n = bag.count(), items = bag.items(), tot = money(bag.total());
+    document.querySelector('[data-count]').textContent = n;
+    bagBtn.setAttribute('aria-label', 'Your bag, ' + n + (n === 1 ? ' item' : ' items'));
+    document.querySelector('[data-total]').textContent = document.querySelector('[data-c-total]').textContent = tot;
+    document.querySelector('[data-c-n]').textContent = n;
+    var shops = []; items.forEach(function (l) { var s = shopOf[l.p.id].name; if (shops.indexOf(s) < 0) shops.push(s); });
+    document.querySelector('[data-c-shops]').textContent = shops.length ? shops.join(', ') : 'None yet';
+    document.querySelector('[data-c-lines]').innerHTML = items.length ? items.map(function (l) { return '<li><span>' + l.qty + ' × ' + esc(l.p.brand) + ' ' + esc(l.p.name) + '</span><span>' + money(l.p.price * l.qty) + '</span></li>'; }).join('') : '<li><span>Nothing yet. Walk the alley and pick something out of a window.</span></li>';
+    document.querySelector('[data-lines]').innerHTML = items.length ? items.map(function (l) {
+      return '<li><img src="assets/p/' + l.p.id + '.webp" alt=""><div><b>' + esc(l.p.brand) + '</b> ' + esc(l.p.name) + '<div class="qty"><button type="button" data-dec="' + l.p.id + '" aria-label="One fewer">−</button><span>' + l.qty + '</span><button type="button" data-inc="' + l.p.id + '" aria-label="One more">+</button></div></div><b>' + money(l.p.price * l.qty) + '</b></li>';
+    }).join('') : '<li class="empty">The bag is empty. The shop windows are not.</li>';
+    document.querySelector('[data-go]').disabled = !n;
+    document.querySelector('[data-checkout]').textContent = n ? 'Checkout' : 'Walk the alley';
+    sync();
+  }
+  bag.on(paint);
+  var drawer = document.querySelector('[data-drawer]'), lastFocus;
+  function openBag() { lastFocus = document.activeElement; root.classList.add('bag-open'); drawer.querySelector('.x').focus(); }
+  function closeBag() { root.classList.remove('bag-open'); document.querySelector('[data-dnote]').textContent = ''; if (lastFocus) lastFocus.focus(); }
+  var demo = 'Design concept: checkout would hand over to the live shop here.';
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-obj],[data-add],[data-inc],[data-dec],[data-open-bag],[data-close-bag],[data-go],[data-checkout]');
+    if (!t) return;
+    if (t.dataset.obj) { if (t.dataset.justDragged) return; select(t.dataset.obj); if (!fine) label.querySelector('.add').focus({ preventScroll: true }); }
+    else if (t.dataset.add) { var o = document.querySelector('[data-obj="' + t.dataset.add + '"] .obj__img'); var vis = o && o.getBoundingClientRect(); fly(t, t.dataset.add, vis && vis.right > 0 && vis.left < innerWidth && vis.bottom > 0 && vis.top < innerHeight ? vis : null); }
+    else if (t.dataset.inc) bag.add(t.dataset.inc);
+    else if (t.dataset.dec) bag.dec(t.dataset.dec);
+    else if (t.hasAttribute('data-open-bag')) openBag();
+    else if (t.hasAttribute('data-close-bag')) closeBag();
+    else if (t.hasAttribute('data-go')) document.querySelector('[data-dnote]').textContent = demo;
+    else if (t.hasAttribute('data-checkout')) { if (bag.count()) document.querySelector('[data-note]').textContent = demo; else jumpTo('skin'); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('bag-open')) closeBag(); });
+})();
+ScrollCraft.mount(document.body);
+</script>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beauty Alley London — Maison</title>
+<meta name="description" content="Authentic luxury skincare, make-up and body care from Elemis, Clinique, Christophe Robin and more — brand new, sealed and sent from London for less.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+:root{
+  --bg:#0E0C0A;--surface:#17140F;--surface-2:#1F1B15;--ink:#F3ECE1;--muted:#ADA394;--line:rgba(212,176,122,.2);
+  --gold:#D4B07A;--gold-2:#E9D2A6;--accent:#D4B07A;--on-accent:#14110C;--radius:18px;--btn-radius:2px;
+  --font-d:'Cormorant Garamond',Georgia,serif;--font-b:'Montserrat',system-ui,sans-serif;
+}
+body{font-size:15px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:var(--font-d);font-weight:500;margin:0;line-height:1.02}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 30px;border-radius:2px;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;transition:background .25s,color .25s,border-color .25s}
+.btn--gold{background:var(--gold);color:var(--on-accent)}
+.btn--gold:hover{background:var(--gold-2)}
+.btn--line{border:1px solid var(--line);color:var(--ink)}
+.btn--line:hover{border-color:var(--gold);color:var(--gold)}
+.rule{display:flex;align-items:center;gap:18px;color:var(--gold)}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* announcement + header */
+.announce{background:#000;color:var(--gold-2);font-size:11px;letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:10px 16px}
+.announce span{opacity:.5;margin:0 14px}.announce b{font-weight:500}
+.head{position:sticky;top:0;z-index:50;background:rgba(14,12,10,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.head.is-scrolled{border-color:var(--line)}
+.head__row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:96px;transition:height .3s}
+.head.is-scrolled .head__row{height:72px}
+.nav{display:flex;gap:28px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.nav a{text-decoration:none;color:var(--muted);padding:8px 0;position:relative;transition:color .2s}
+.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:var(--gold);transition:right .3s}
+.nav a:hover{color:var(--ink)}.nav a:hover::after{right:0}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--gold)}
+.logo svg.mark{width:34px;height:46px;transition:width .3s,height .3s}
+.logo__word{display:grid;line-height:1}
+.logo__word b{font-family:var(--font-d);font-weight:500;font-size:24px;letter-spacing:.26em;color:var(--ink)}
+.logo__word span{font-size:9px;font-weight:500;letter-spacing:.62em;margin-top:7px}
+.tools{display:flex;justify-content:flex-end;align-items:center;gap:4px}
+.tool{position:relative;display:inline-flex;align-items:center;gap:8px;min-width:44px;min-height:44px;justify-content:center;border-radius:50%;color:var(--ink);text-decoration:none}
+.tool:hover{color:var(--gold)}
+.tool--bag{border-radius:2px;padding:0 14px;border:1px solid var(--line);font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.ba-search input{width:180px;height:40px;padding:0 14px 0 38px;background:transparent;border:1px solid var(--line);border-radius:2px;color:var(--ink);font-size:13px}
+.ba-search input::placeholder{color:var(--muted)}
+.ba-search input:focus{outline:none;border-color:var(--gold)}
+.ba-search>.ico{position:absolute;left:11px;top:9px;width:20px;height:20px;color:var(--muted)}
+.menu-btn{display:none}
+.mobile-nav{display:none}
+
+/* hero */
+.hero{position:relative;padding:56px 0 96px;overflow:hidden}
+.hero__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.hero h1{font-size:clamp(54px,7.4vw,118px);letter-spacing:-.01em;margin:22px 0 26px}
+.hero h1 em{display:block;font-style:italic;color:var(--gold);font-weight:400;padding-left:.6em}
+.hero p.lead{max-width:470px;color:var(--muted);font-size:16px;line-height:1.7;margin:0 0 36px}
+.hero__ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero__trust{display:flex;gap:28px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line);max-width:520px}
+.hero__trust div{display:grid}
+.hero__trust strong{font-family:var(--font-d);font-size:36px;font-weight:500;color:var(--gold);line-height:1}
+.hero__trust span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 0 0;overflow:hidden;border:1px solid var(--line);padding:14px}
+.arch__in{position:absolute;inset:14px;border-radius:999px 999px 0 0;overflow:hidden}
+.arch__in img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.hero__art{position:relative;max-width:520px;justify-self:end;width:100%}
+.hero__art .fan{position:absolute;inset:-26px -26px auto;pointer-events:none;color:var(--gold);opacity:.55}
+.float{position:absolute;left:-56px;bottom:56px;display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;width:300px;padding:14px;background:rgba(23,20,15,.92);backdrop-filter:blur(10px);border:1px solid var(--line)}
+.float img{width:64px;height:80px;object-fit:cover}
+.float small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.float p{margin:2px 0 6px;font-family:var(--font-d);font-size:19px;line-height:1.1}
+.float .price{font-size:13px}.float s{color:var(--muted);margin-left:6px}
+.float button{grid-column:1/-1;min-height:40px;border:1px solid var(--gold);color:var(--gold);font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;transition:background .2s,color .2s}
+.float button:hover{background:var(--gold);color:var(--on-accent)}
+
+/* brands marquee */
+.brands{border-block:1px solid var(--line);overflow:hidden;padding:22px 0}
+.brands__track{display:flex;gap:64px;width:max-content;animation:marquee 38s linear infinite;font-family:var(--font-d);font-style:italic;font-size:30px;color:var(--muted);white-space:nowrap}
+.brands__track span::after{content:"✦";font-style:normal;font-size:12px;color:var(--gold);margin-left:64px;vertical-align:middle}
+.brands:hover .brands__track{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* sections */
+.sec{padding:120px 0}
+.sec__head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:56px}
+.sec__head h2{font-size:clamp(40px,5vw,72px)}
+.sec__head h2 em{font-style:italic;color:var(--gold);font-weight:400}
+.sec__head p{max-width:360px;color:var(--muted);margin:0}
+
+/* category arches */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.cat{display:grid;gap:18px;text-decoration:none;text-align:center}
+.cat .arch{aspect-ratio:3/4.2;padding:10px}
+.cat .arch__in{inset:10px}
+.cat:hover .arch__in img{transform:scale(1.1)}
+.cat h3{font-size:30px}
+.cat span{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+
+/* product grid */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px}
+.chips button{min-height:40px;padding:0 18px;border:1px solid var(--line);border-radius:99px;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);transition:all .2s}
+.chips button:hover{color:var(--ink);border-color:var(--gold)}
+.chips button[aria-pressed=true]{background:var(--gold);color:var(--on-accent);border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 22px}
+.card{position:relative;display:flex;flex-direction:column}
+.card__media{position:relative;display:block;aspect-ratio:4/5;background:var(--surface);overflow:hidden;border:1px solid var(--line)}
+.card__media img{width:100%;height:100%;object-fit:cover;filter:saturate(.92) contrast(1.02);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover .card__media img{transform:scale(1.06)}
+.badge{position:absolute;top:12px;left:12px;padding:5px 10px;background:var(--gold);color:var(--on-accent);font-size:11px;font-weight:600;letter-spacing:.08em}
+.badge--soft{background:rgba(14,12,10,.82);color:var(--gold-2);border:1px solid var(--line)}
+.wish{position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:rgba(14,12,10,.6);color:var(--ink);transition:color .2s}
+.wish:hover,.wish[aria-pressed=true]{color:var(--gold)}
+.wish[aria-pressed=true] .ico{fill:currentColor}
+.card__quick{position:absolute;left:12px;right:12px;bottom:12px;min-height:46px;background:var(--gold);color:var(--on-accent);font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
+.card:hover .card__quick,.card__quick:focus-visible{opacity:1;transform:none}
+.card__quick.is-added{background:var(--ink)}
+.card__body{padding-top:16px;display:grid;gap:4px}
+.card__brand{font-size:10px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin:0}
+.card__name{font-family:var(--font-d);font-size:22px;line-height:1.15;font-weight:500}
+.card__size{font-size:12px;color:var(--muted);margin:0}
+.card__price{display:flex;gap:10px;align-items:baseline;margin-top:6px}
+.card__price strong{font-size:15px;font-weight:600}
+.card__price s{font-size:12px;color:var(--muted)}
+.card__add-m{display:none}
+
+/* vault banner */
+.vault{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:620px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.vault__img{position:relative}
+.vault__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vault__img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,var(--surface))}
+.vault__copy{padding:72px 64px;display:flex;flex-direction:column;justify-content:center}
+.vault h2{font-size:clamp(44px,4.6vw,76px);margin:18px 0}
+.vault h2 em{font-style:italic;color:var(--gold);font-weight:400}
+.vault p{color:var(--muted);max-width:430px;margin:0 0 30px}
+.vault__list{list-style:none;margin:0 0 34px;padding:0;border-top:1px solid var(--line)}
+.vault__list li{display:grid;grid-template-columns:1fr auto auto auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.vault__list b{font-family:var(--font-d);font-weight:500;font-size:21px}
+.vault__list s{color:var(--muted);font-size:12px}
+.vault__list span{font-weight:600}
+.vault__list button{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:50%;color:var(--gold);display:grid;place-items:center}
+.vault__list button:hover{background:var(--gold);color:var(--on-accent)}
+
+/* promises */
+.promises{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.promise{padding:40px 28px;display:grid;gap:10px;justify-items:start}
+.promise+.promise{border-left:1px solid var(--line)}
+.promise .ico{width:30px;height:30px;color:var(--gold);stroke-width:1.2}
+.promise h3{font-size:24px}
+.promise p{margin:0;color:var(--muted);font-size:14px}
+
+/* feedback */
+.proof{text-align:center;padding:120px 0}
+.proof .stars{color:var(--gold);display:flex;gap:6px;justify-content:center;margin:22px 0}
+.proof .stars .ico{fill:currentColor;width:20px;height:20px}
+.proof h2{font-size:clamp(46px,6vw,96px)}
+.proof h2 em{font-style:italic;color:var(--gold);font-weight:400}
+.proof p{color:var(--muted);max-width:520px;margin:22px auto 0}
+
+/* newsletter + footer */
+.join{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding:80px 64px;background:linear-gradient(135deg,#1C1813,#0E0C0A);border:1px solid var(--line)}
+.join h2{font-size:clamp(38px,4vw,60px)}
+.join h2 em{font-style:italic;color:var(--gold);font-weight:400}
+.join form{display:flex;gap:0;border:1px solid var(--gold)}
+.join input{flex:1;min-width:0;height:56px;padding:0 20px;background:transparent;border:0;color:var(--ink)}
+.join input::placeholder{color:var(--muted)}
+.join input:focus{outline:none}
+.join .note{font-size:12px;color:var(--muted);margin:12px 0 0}
+.join form.is-done{border-color:var(--line)}
+.foot{padding:96px 0 40px;margin-top:120px;border-top:1px solid var(--line)}
+.foot__grid{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:48px}
+.foot h3{font-family:var(--font-b);font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14px}
+.foot a{color:var(--muted);text-decoration:none}.foot a:hover{color:var(--ink)}
+.foot__base{display:flex;justify-content:space-between;gap:20px;margin-top:72px;padding-top:28px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+
+@media (max-width:1100px){
+  .nav{display:none}.menu-btn{display:inline-flex}
+  .ba-search input{width:44px;padding:0;border-color:transparent;cursor:pointer}
+  .ba-search input::placeholder{color:transparent}
+  .ba-search input:focus{width:200px;padding-left:38px;border-color:var(--gold)}
+  .ba-search>.ico{pointer-events:none}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .mobile-nav{display:block;position:fixed;inset:0;top:0;z-index:70;background:var(--bg);padding:110px 24px 40px;transform:translateY(-100%);transition:transform .4s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+  .menu-open .mobile-nav{transform:none;visibility:visible}
+  .mobile-nav a{display:block;font-family:var(--font-d);font-size:40px;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
+  .menu-open .head{z-index:80;background:var(--bg)}
+}
+@media (max-width:860px){
+  .hero__grid,.vault,.join{grid-template-columns:minmax(0,1fr)}
+  .hero__art{justify-self:center;max-width:440px}
+  .float{left:-8px;bottom:24px;width:260px}
+  .cats{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:repeat(2,1fr);gap:32px 14px}
+  .promises{grid-template-columns:1fr 1fr}.promise:nth-child(3){border-left:0}.promise:nth-child(n+3){border-top:1px solid var(--line)}
+  .vault__img{min-height:340px}.vault__img::after{background:linear-gradient(180deg,transparent 55%,var(--surface))}
+  .vault__copy,.join{padding:40px 24px}
+  .sec{padding:80px 0}.sec__head{flex-direction:column;align-items:start}
+  .foot__grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .head__row{grid-template-columns:auto 1fr auto;height:72px}
+  .logo{justify-self:center}.head .logo__word{display:none}
+  .logo svg.mark{width:30px;height:40px}
+  .tool--bag span.lbl{display:none}.tool--bag{padding:0 10px}
+  .announce span,.announce .a2{display:none}
+  .hero{padding:24px 0 72px}
+  .hero__trust{gap:18px}.hero__trust strong{font-size:28px}
+  .card__quick{display:none}
+  .card__add-m{display:block;margin-top:10px;min-height:44px;border:1px solid var(--gold);color:var(--gold);font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+  .card__name{font-size:18px}
+  .foot__grid{grid-template-columns:1fr}
+  .foot__base{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 7h12l1 14H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3 3 8v8l9 5 9-5V8l-9-5Z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <!-- Logo: Georgian fanlight arch with BA monogram -->
+  <symbol id="logo-arch" viewBox="0 0 120 162">
+    <g fill="none" stroke="currentColor">
+      <path d="M8 158V62a52 52 0 0 1 104 0v96" stroke-width="2.4"/>
+      <path d="M18 158V62a42 42 0 0 1 84 0v96" stroke-width="1"/>
+      <path d="M18 62h84M2 158h116" stroke-width="1"/>
+      <path d="M51 62a9 9 0 0 1 18 0" stroke-width="1"/>
+      <path d="M67.8 57.5 96.4 41M64.5 54.2 81 25.6M60 53V20M55.5 54.2 39 25.6M52.2 57.5 23.6 41" stroke-width="1"/>
+    </g>
+    <text x="60" y="128" text-anchor="middle" fill="currentColor" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-weight="500" font-size="50" letter-spacing="-2">BA</text>
+  </symbol>
+</svg>
+
+<a class="sr-only" href="#main">Skip to content</a>
+<div class="announce"><b class="a1">Brand new &amp; sealed</b><span>✦</span><b class="a2">Dispatched from London</b><span>✦</span><b class="a2">100% positive · 735 ratings</b></div>
+
+<header class="head" data-header>
+  <div class="wrap head__row">
+    <nav class="nav" aria-label="Main">
+      <a href="#shop">Skincare</a><a href="#shop">Make-up</a><a href="#cats">Hair &amp; Body</a><a href="#vault">Elemis</a>
+    </nav>
+    <button class="tool menu-btn" data-menu-toggle aria-expanded="false" aria-label="Menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+    <a class="logo" href="#top" aria-label="Beauty Alley London, home">
+      <svg class="mark" aria-hidden="true"><use href="#logo-arch"/></svg>
+      <span class="logo__word"><b>BEAUTY ALLEY</b><span>LONDON</span></span>
+    </a>
+    <div class="tools">
+      <div class="ba-search">
+        <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <label class="sr-only" for="q">Search products</label>
+        <input id="q" type="search" placeholder="Search" autocomplete="off" data-search aria-expanded="false" aria-controls="q-results">
+        <ul id="q-results" data-search-results hidden></ul>
+      </div>
+      <a class="tool" href="#join" aria-label="Account"><svg class="ico"><use href="#i-user"/></svg></a>
+      <button class="tool tool--bag" data-open-bag aria-label="Open bag"><span class="lbl">Bag</span><span data-bag-count>0</span></button>
+    </div>
+  </div>
+</header>
+<nav class="mobile-nav" aria-label="Mobile">
+  <a href="#shop" data-menu-toggle>Skincare</a><a href="#shop" data-menu-toggle>Make-up</a><a href="#cats" data-menu-toggle>Hair &amp; Body</a><a href="#vault" data-menu-toggle>The Elemis Vault</a><a href="#join" data-menu-toggle>Join the Alley</a>
+</nav>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero__grid">
+      <div data-reveal>
+        <p class="eyebrow">Authentic luxury · London</p>
+        <h1>Luxury,<em>for less.</em></h1>
+        <p class="lead">Elemis, Clinique, Christophe Robin, Lancaster and the names you already trust. Every piece brand new and sealed, sent from London at a fraction of the counter price.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--gold" href="#shop">Shop the edit <svg class="ico" style="width:18px"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--line" href="#vault">The Elemis vault</a>
+        </div>
+        <div class="hero__trust">
+          <div><strong data-count="735">735</strong><span>eBay feedback</span></div>
+          <div><strong data-count="100" data-suf="%">100%</strong><span>Positive feedback</span></div>
+          <div><strong>£3.31</strong><span>Prices from</span></div>
+        </div>
+      </div>
+      <div class="hero__art" data-reveal>
+        <svg class="fan" viewBox="0 0 120 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".35"><path d="M2 68a58 58 0 0 1 116 0"/><path d="M48 68a12 12 0 0 1 24 0"/><path d="M70.4 62 110 39M66 57.6 89 18M60 56V10M54 57.6 31 18M49.6 62 10 39"/></g></svg>
+        <div class="arch"><div class="arch__in"><img src="assets/img/bottle.webp" alt="Amber serum bottle with a gold dropper on black marble" width="1600" height="1600" fetchpriority="high"></div></div>
+        <div class="float">
+          <img src="assets/p/superc.webp" alt="" width="64" height="80">
+          <div><small>Elemis · 62% off RRP</small><p>Super-C Serum</p><span class="price">£26.70<s>RRP £70</s></span></div>
+          <button type="button" data-add="superc">Add to bag</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="brands" aria-label="Brands we stock">
+    <div class="brands__track" aria-hidden="true">
+      <span>Elemis</span><span>Clinique</span><span>Christophe Robin</span><span>Lancaster</span><span>Eyeko</span><span>Gilchrist &amp; Soames</span><span>Jecca Blac</span><span>Wunder2</span><span>Licorne</span><span>Byron Bay Bronze</span>
+      <span>Elemis</span><span>Clinique</span><span>Christophe Robin</span><span>Lancaster</span><span>Eyeko</span><span>Gilchrist &amp; Soames</span><span>Jecca Blac</span><span>Wunder2</span><span>Licorne</span><span>Byron Bay Bronze</span>
+    </div>
+    <p class="sr-only">Elemis, Clinique, Christophe Robin, Lancaster, Eyeko, Gilchrist &amp; Soames, Jecca Blac, Wunder2, Licorne, Byron Bay Bronze</p>
+  </div>
+
+  <section class="sec" id="cats">
+    <div class="wrap">
+      <div class="sec__head" data-reveal>
+        <div><p class="eyebrow">The rooms</p><h2>Shop by <em>ritual</em></h2></div>
+        <p>Four rooms, one promise: the real thing, brand new, for a lot less than the department store.</p>
+      </div>
+      <div class="cats">
+        <a class="cat" href="#shop" data-reveal><div class="arch"><div class="arch__in"><img src="assets/img/cream.webp" alt="" loading="lazy"></div></div><h3>Skincare</h3><span>From £6.52</span></a>
+        <a class="cat" href="#shop" data-reveal><div class="arch"><div class="arch__in"><img src="assets/img/lipstick.webp" alt="" loading="lazy"></div></div><h3>Make-up</h3><span>From £3.31</span></a>
+        <a class="cat" href="#shop" data-reveal><div class="arch"><div class="arch__in"><img src="assets/img/oil.webp" alt="" loading="lazy"></div></div><h3>Hair &amp; Body</h3><span>From £5.45</span></a>
+        <a class="cat" href="#shop" data-reveal><div class="arch"><div class="arch__in"><img src="assets/img/giftbox.webp" alt="" loading="lazy"></div></div><h3>Gift sets</h3><span>From £10.80</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="shop" style="padding-top:0">
+    <div class="wrap">
+      <div class="rule eyebrow" data-reveal>The edit</div>
+      <div class="sec__head" style="margin-top:40px" data-reveal>
+        <h2>This week's <em>finds</em></h2>
+        <p>Hand-picked, authenticated and priced to move. When it's gone, it's gone.</p>
+      </div>
+      <div class="chips" data-chips-for="g1" role="group" aria-label="Filter products">
+        <button data-chip="all" aria-pressed="true">All</button>
+        <button data-chip="deals" aria-pressed="false">Biggest savings</button>
+        <button data-chip="skin" aria-pressed="false">Skincare</button>
+        <button data-chip="makeup" aria-pressed="false">Make-up</button>
+        <button data-chip="hairbody" aria-pressed="false">Hair &amp; body</button>
+        <button data-chip="sets" aria-pressed="false">Sets</button>
+      </div>
+      <div class="grid" id="g1" data-grid data-filter="all" data-limit="12"></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="vault">
+    <div class="vault" data-reveal>
+      <div class="vault__img"><img src="assets/img/giftbox.webp" alt="Black gift box tied with a champagne ribbon on dark marble" loading="lazy"></div>
+      <div class="vault__copy">
+        <p class="eyebrow">The Elemis vault</p>
+        <h2>Spa-grade, <em>sealed,</em> under half price.</h2>
+        <p>Three Elemis heroes, straight from the box. Compare the counter price, then decide.</p>
+        <ul class="vault__list">
+          <li><b>Papaya Enzyme Peel</b><s>£50</s><span>£26.70</span><button type="button" data-add="papaya" aria-label="Add Papaya Enzyme Peel"><svg class="ico" style="width:18px"><use href="#i-plus"/></svg></button></li>
+          <li><b>Super-C Serum</b><s>£70</s><span>£26.70</span><button type="button" data-add="superc" aria-label="Add Super-C Serum"><svg class="ico" style="width:18px"><use href="#i-plus"/></svg></button></li>
+          <li><b>Vital Veggie Mask</b><s>£34</s><span>£16.15</span><button type="button" data-add="veggie" aria-label="Add Vital Veggie Mask"><svg class="ico" style="width:18px"><use href="#i-plus"/></svg></button></li>
+        </ul>
+        <div><a class="btn btn--gold" href="#shop">Open the vault</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap promises">
+      <div class="promise" data-reveal><svg class="ico"><use href="#i-shield"/></svg><h3>Authentic, always</h3><p>Genuine branded stock, never testers or copies.</p></div>
+      <div class="promise" data-reveal><svg class="ico"><use href="#i-box"/></svg><h3>Brand new &amp; sealed</h3><p>Every piece arrives exactly as the brand packed it.</p></div>
+      <div class="promise" data-reveal><svg class="ico"><use href="#i-truck"/></svg><h3>Sent from London</h3><p>Wrapped with care and posted across the UK.</p></div>
+      <div class="promise" data-reveal><svg class="ico"><use href="#i-lock"/></svg><h3>Secure checkout</h3><p>Encrypted payments through trusted providers.</p></div>
+    </div>
+  </section>
+
+  <section class="proof wrap" data-reveal>
+    <p class="eyebrow">Trusted on eBay</p>
+    <div class="stars" aria-hidden="true"><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg></div>
+    <h2><span data-count="735">735</span> ratings.<br><em>Every one positive.</em></h2>
+    <p>100% positive feedback from shoppers across the UK. The same trusted seller, now with a home of its own.</p>
+  </section>
+
+  <section class="wrap" id="join">
+    <div class="join" data-reveal>
+      <div><p class="eyebrow">Join the Alley</p><h2>First look at <em>new arrivals.</em></h2></div>
+      <div>
+        <form data-newsletter novalidate>
+          <label class="sr-only" for="em">Email address</label>
+          <input id="em" type="email" required placeholder="Your email address" autocomplete="email">
+          <button class="btn btn--gold" type="submit">Join</button>
+        </form>
+        <p class="note" data-done hidden>Thank you — you're on the list.</p>
+        <p class="note">One email when something special lands. Unsubscribe any time.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <a class="logo" href="#top"><svg class="mark" aria-hidden="true"><use href="#logo-arch"/></svg><span class="logo__word"><b>BEAUTY ALLEY</b><span>LONDON</span></span></a>
+        <p style="color:var(--muted);max-width:320px;margin-top:24px;font-size:14px">Authentic luxury beauty, brand new and sealed, for less. Sent from London.</p>
+      </div>
+      <div><h3>Shop</h3><ul><li><a href="#shop">Skincare</a></li><li><a href="#shop">Make-up</a></li><li><a href="#cats">Hair &amp; Body</a></li><li><a href="#cats">Gift sets</a></li></ul></div>
+      <div><h3>Help</h3><ul><li><a href="#">Delivery</a></li><li><a href="#">Returns</a></li><li><a href="#">Contact</a></li><li><a href="#">FAQs</a></li></ul></div>
+      <div><h3>The Alley</h3><ul><li><a href="#">Our story</a></li><li><a href="#">Instagram</a></li><li><a href="#">eBay shop</a></li></ul></div>
+    </div>
+    <div class="foot__base"><span>© 2026 Beauty Alley London</span><span>Concept 1 · Maison</span></div>
+  </div>
+</footer>
+
+<div id="bag" class="bag" hidden role="dialog" aria-modal="true" aria-labelledby="bag-title">
+  <div class="bag__scrim" data-close-bag></div>
+  <aside class="bag__panel">
+    <div class="bag__head"><h2 id="bag-title">Your bag</h2><button class="bag__close" data-close-bag aria-label="Close bag"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <div class="bag__ship"><div class="bag__progress"><span></span></div><p class="bag__free"></p></div>
+    <ul class="bag__lines"></ul>
+    <div class="bag__foot"><div class="bag__sum"><span>Subtotal</span><strong class="bag__total">£0.00</strong></div><button class="bag__checkout" type="button">Checkout securely</button><p class="bag__note">Brand new &amp; sealed · Sent from London</p></div>
+  </aside>
+</div>
+
+<script src="assets/products.js"></script>
+<script src="assets/bag.js"></script>
+<script src="assets/shop.js"></script>
+<script>
+BAShop.init({
+  key: 'maison',
+  emptyText: 'Your bag is empty. The vault is open.',
+  card: function (p, i, h) {
+    var s = h.save(p);
+    return '<article class="card">' +
+      '<a class="card__media" href="#shop" aria-label="' + h.esc(p.brand + ' ' + p.name) + '"><img src="' + h.img(p) + '" alt="' + h.esc(p.brand + ' ' + p.name) + '" loading="lazy" width="675" height="900">' +
+      (s ? '<span class="badge">−' + s + '%</span>' : '<span class="badge badge--soft">' + h.esc(p.note) + '</span>') + '</a>' +
+      '<button class="wish" type="button" data-wish aria-pressed="false" aria-label="Save ' + h.esc(p.name) + '"><svg class="ico" style="width:20px"><use href="#i-heart"/></svg></button>' +
+      '<button class="card__quick" type="button" data-add="' + p.id + '">Add to bag</button>' +
+      '<div class="card__body"><p class="card__brand">' + h.esc(p.brand) + '</p><h3 class="card__name">' + h.esc(p.name) + '</h3><p class="card__size">' + h.esc(p.size) + '</p>' +
+      '<div class="card__price"><strong>' + h.money(p.price) + '</strong>' + (p.rrp ? '<s title="RRP via ' + h.esc(p.rrpSrc) + '">RRP £' + p.rrp + '</s>' : '') + '</div>' +
+      '<button class="card__add-m" type="button" data-add="' + p.id + '">Add to bag</button></div></article>';
+  }
+});
+</script>
+</body>
+</html>

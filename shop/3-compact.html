@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beauty Alley London — Compact</title>
+<meta name="description" content="Good skin, good prices. Authentic Elemis, Clinique, Licorne and more — brand new, sealed, sent from London.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,100;1,9..144,300..700,100&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+:root{
+  --bg:#F2F3EE;--surface:#FFFFFF;--ink:#1B2420;--muted:#5C6661;--line:#E1E4DC;
+  --sage:#D5E2D3;--sage-2:#E7EFE5;--peach:#F7DCCB;--lilac:#E2DCF1;--butter:#F5EBC4;--sky:#D6E6F2;
+  --green:#2E5B4E;--accent:#2E5B4E;--on-accent:#FFFFFF;--coral:#E07A5F;
+  --radius:28px;--font-d:'Fraunces',Georgia,serif;--font-b:'Manrope',system-ui,sans-serif;
+}
+body{font-weight:500}
+h1,h2,h3{font-family:var(--font-d);font-variation-settings:"SOFT" 100;font-weight:500;margin:0;line-height:1;letter-spacing:-.02em}
+em{font-style:italic;color:var(--green)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;background:var(--surface);font-size:12px;font-weight:700;letter-spacing:.02em}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--coral);display:block}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;border-radius:99px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .2s}
+.btn:hover{transform:translateY(-2px) scale(1.02)}
+.btn--ink{background:var(--ink);color:#fff}
+.btn--ink:hover{background:var(--green)}
+.btn--soft{background:var(--surface)}
+.btn .arr{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;margin-right:-14px}
+
+/* floating glass header */
+.head{position:sticky;top:12px;z-index:50;margin-top:12px}
+.head__bar{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;height:68px;padding:0 10px 0 22px;border-radius:99px;background:rgba(255,255,255,.62);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 40px -18px rgba(27,36,32,.25);transition:background .3s}
+.head.is-scrolled .head__bar{background:rgba(255,255,255,.82)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:40px;height:40px;color:var(--green)}
+.logo__word{display:grid;line-height:1}
+.logo__word b{font-family:var(--font-d);font-variation-settings:"SOFT" 100;font-weight:600;font-size:23px;letter-spacing:-.02em}
+.logo__word span{font-size:10px;font-weight:700;letter-spacing:.38em;color:var(--muted);margin-top:3px}
+.nav{display:flex;justify-content:center;gap:4px}
+.nav a{padding:10px 14px;border-radius:99px;font-size:14px;font-weight:600;text-decoration:none;transition:background .2s}
+.nav a:hover{background:var(--sage-2)}
+.tools{display:flex;gap:8px;align-items:center}
+.ba-search input{width:230px;height:48px;border-radius:99px;border:0;background:var(--bg);padding:0 16px 0 44px;font-size:14px;font-weight:500}
+.ba-search input:focus{outline:2px solid var(--green)}
+.ba-search>.ico{position:absolute;left:15px;top:13px;color:var(--muted)}
+.ba-search ul{border-radius:20px}
+.bagbtn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 8px 0 18px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;font-size:14px}
+.bagbtn [data-bag-count]{min-width:32px;height:32px;background:var(--peach);color:var(--ink);font-size:13px}
+.bagbtn:hover{background:var(--green)}
+
+/* hero bento */
+.hero{padding:22px 0 0}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto auto;gap:14px}
+.b{position:relative;border-radius:var(--radius);overflow:hidden;padding:30px}
+.b--main .pill{align-self:start}
+.b--main{grid-column:span 7;grid-row:span 2;background:var(--sage);padding:44px 44px 40px;min-height:600px;display:flex;flex-direction:column}
+.b--main h1{font-size:clamp(56px,6.6vw,104px);line-height:.92;margin:24px 0 22px;max-width:9ch}
+.b--main p{max-width:380px;color:#3A4842;font-size:17px;margin:0 0 30px}
+.b--main .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;position:relative;z-index:2}
+.stat{padding:12px 18px;border-radius:20px;background:rgba(255,255,255,.6);backdrop-filter:blur(8px)}
+.stat strong{display:block;font-family:var(--font-d);font-size:28px;font-weight:600;line-height:1}
+.stat span{font-size:12px;color:var(--muted);font-weight:600}
+.blob{position:absolute;right:-70px;bottom:-60px;width:min(46%,380px);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 30px 60px -30px rgba(27,36,32,.5);animation:bob 7s ease-in-out infinite}
+.blob img{width:100%;height:100%;object-fit:cover}
+@keyframes bob{50%{transform:translateY(-12px) rotate(3deg)}}
+.b--spot{grid-column:span 5;background:var(--surface);display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch;padding:18px}
+.b--spot .ph{border-radius:20px;overflow:hidden;background:var(--sky);min-height:280px}
+.b--spot .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.5);object-position:center 47%}
+.b--spot .meta{display:flex;flex-direction:column;padding:12px 8px 6px 0}
+.b--spot h2{font-size:32px;margin:14px 0 6px}
+.b--spot .brand{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.b--spot .pr{display:flex;align-items:baseline;gap:10px;margin:auto 0 14px}
+.b--spot .pr strong{font-family:var(--font-d);font-size:40px;font-weight:600}
+.b--spot .pr s{color:var(--muted)}
+.b--spot .save{display:inline-block;padding:5px 10px;border-radius:99px;background:var(--coral);color:#fff;font-size:12px;font-weight:800;margin-bottom:4px;align-self:start}
+.b--spot button.btn{justify-content:center;width:100%}
+.b--shelf{grid-column:span 3;background:var(--peach);text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;min-height:240px}
+.b--shelf h3,.b--sets h3{font-size:34px}
+.thumbs{display:flex}
+.thumbs img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--peach);margin-right:-14px}
+.b--sets{grid-column:span 2;background:var(--lilac);text-decoration:none;display:flex;flex-direction:column;justify-content:space-between}
+.b .go{position:absolute;right:18px;top:18px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.7);display:grid;place-items:center;transition:transform .3s}
+.b:hover .go{transform:rotate(-45deg)}
+
+/* category circles */
+.circles{display:flex;gap:18px;justify-content:space-between;overflow-x:auto;padding:46px 4px 10px;scrollbar-width:none}
+.circles button{display:grid;justify-items:center;gap:10px;font-size:14px;font-weight:700;flex:none;min-width:96px}
+.circles .c{width:112px;height:112px;border-radius:50%;padding:5px;background:var(--surface);border:2px solid transparent;transition:border-color .25s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.circles .c img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.circles button:hover .c{transform:translateY(-4px)}
+.circles button[aria-pressed=true] .c{border-color:var(--green)}
+.circles button[aria-pressed=true] span{color:var(--green)}
+.circles .c--all{display:grid;place-items:center;background:var(--ink);color:#fff;font-family:var(--font-d);font-size:22px}
+
+/* grid */
+.sec{padding:80px 0}
+.sec__head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:32px}
+.sec__head h2{font-size:clamp(40px,4.6vw,66px)}
+.sec__head p{max-width:360px;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{position:relative;border-radius:24px;padding:10px 10px 18px;background:var(--surface);display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 24px 50px -28px rgba(27,36,32,.45)}
+.card__media{position:relative;aspect-ratio:1/1.05;border-radius:18px;overflow:hidden;background:var(--t,var(--sage))}
+.card__media img{width:100%;height:100%;object-fit:cover}
+.card__chip{position:absolute;left:10px;top:10px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.88);font-size:11px;font-weight:800}
+.card__chip--save{background:var(--coral);color:#fff}
+.wish{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.88)}
+.wish[aria-pressed=true]{color:var(--coral)}.wish[aria-pressed=true] .ico{fill:currentColor}
+.card__body{padding:14px 8px 0;display:grid;gap:4px;flex:1}
+.card__brand{margin:0;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.card__name{font-size:19px;line-height:1.15;font-weight:500}
+.card__row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px}
+.card__row strong{font-family:var(--font-d);font-size:24px;font-weight:600}
+.card__row s{font-size:13px;color:var(--muted);margin-left:6px;font-weight:600}
+.add{width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .2s}
+.add:hover{background:var(--green);transform:rotate(90deg)}
+.add.is-added{background:var(--coral)}
+
+/* routine */
+.routine{display:grid;grid-template-columns:.9fr 1.1fr;gap:14px}
+.routine__l{border-radius:var(--radius);background:var(--ink);color:#EEF2EC;padding:44px;display:flex;flex-direction:column}
+.routine__l h2{font-size:clamp(40px,4vw,60px)}
+.routine__l h2 em{color:#A9D3BF}
+.routine__l p{color:#B8C2BD;margin:16px 0 28px;min-height:3.2em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs [role=tab]{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid rgba(255,255,255,.2);font-weight:700;font-size:14px;color:#EEF2EC;transition:all .2s}
+.tabs [role=tab]:hover{border-color:#fff}
+.tabs [role=tab][aria-selected=true]{background:#A9D3BF;border-color:#A9D3BF;color:var(--ink)}
+.routine__sum{margin-top:auto;padding-top:28px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid rgba(255,255,255,.14)}
+.routine__sum strong{display:block;font-family:var(--font-d);font-size:38px;font-weight:600;line-height:1}
+.routine__sum span{font-size:13px;color:#B8C2BD}
+.routine__sum .btn{background:#A9D3BF;color:var(--ink)}
+.routine__r{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.routine__r .card{padding-bottom:16px}
+.step{position:absolute;z-index:2;left:18px;top:18px;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--font-d);font-weight:600}
+.routine__r .card__chip,.routine__r .wish{display:none}
+
+/* bundle */
+.bundle{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bundle__img{border-radius:var(--radius);overflow:hidden;min-height:440px}
+.bundle__img img{width:100%;height:100%;object-fit:cover}
+.bundle__copy{border-radius:var(--radius);background:var(--butter);padding:48px;display:flex;flex-direction:column;justify-content:center}
+.bundle__copy h2{font-size:clamp(42px,4.4vw,70px);margin:18px 0}
+.bundle__copy p{color:#4E4A37;max-width:420px;margin:0 0 26px}
+.bundle__nums{display:flex;flex-wrap:wrap;gap:16px 28px;margin-bottom:30px}
+.bundle__nums strong{display:block;font-family:var(--font-d);font-size:46px;font-weight:600;line-height:1}
+.bundle__nums span{font-size:13px;font-weight:700;color:#6A6448}
+
+/* trust + join */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.trust div{border-radius:24px;background:var(--surface);padding:26px}
+.trust .ico{width:34px;height:34px;padding:7px;border-radius:12px;background:var(--sage);color:var(--green);margin-bottom:16px;box-sizing:content-box}
+.trust h3{font-size:22px;margin-bottom:6px}
+.trust p{margin:0;font-size:14px;color:var(--muted)}
+.join{margin-top:14px;border-radius:var(--radius);background:linear-gradient(120deg,var(--sage),var(--sky) 60%,var(--lilac));padding:60px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.join h2{font-size:clamp(40px,4.4vw,64px)}
+.join form{display:flex;gap:8px;padding:8px;border-radius:99px;background:rgba(255,255,255,.75)}
+.join input{flex:1;min-width:0;border:0;background:transparent;padding:0 16px;font-size:15px;font-weight:500}
+.join input:focus{outline:none}
+.join form:focus-within{outline:2px solid var(--green)}
+.join .note{font-size:13px;color:var(--muted);margin:10px 0 0 16px}
+.foot{padding:72px 0 28px}
+.foot__grid{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:32px}
+.foot h3{font-family:var(--font-b);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:15px}
+.foot a{text-decoration:none}.foot a:hover{color:var(--green)}
+.foot__base{display:flex;justify-content:space-between;gap:16px;margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+
+@media (max-width:1180px){
+  .nav{display:none}
+  .head__bar{grid-template-columns:auto 1fr auto}
+  .tools{grid-column:3}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .b--main{grid-column:span 12;grid-row:auto;min-height:520px}
+  .b--spot{grid-column:span 12}
+  .b--shelf{grid-column:span 7}.b--sets{grid-column:span 5}
+}
+@media (max-width:860px){
+  .ba-search input{width:48px;padding:0;cursor:pointer;color:transparent}
+  .ba-search input::placeholder{color:transparent}
+  .ba-search input:focus{width:200px;padding-left:44px;color:var(--ink)}
+  .ba-search>.ico{pointer-events:none}
+  .routine,.bundle,.join{grid-template-columns:minmax(0,1fr)}
+  .routine__r{grid-template-columns:repeat(3,minmax(200px,1fr));overflow-x:auto;scroll-snap-type:x mandatory}
+  .routine__r>*{scroll-snap-align:start}
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .trust{grid-template-columns:1fr 1fr}
+  .sec{padding:60px 0}.sec__head{flex-direction:column;align-items:start}
+  .foot__grid{grid-template-columns:1fr 1fr}
+  .bundle__img{min-height:300px}
+  .join,.routine__l,.bundle__copy{padding:32px 24px}
+}
+@media (max-width:560px){
+  .head__bar{padding:0 6px 0 14px;height:62px;gap:8px}
+  .logo__word b{font-size:19px}.logo svg{width:34px;height:34px}
+  .bagbtn .lbl{display:none}.bagbtn{padding:0 8px}
+  .b--main{padding:30px 22px 26px;min-height:600px}
+  .blob{width:62%;right:-60px;bottom:-40px}
+  .b--spot{grid-template-columns:1fr}.b--spot .ph{position:relative;min-height:0;aspect-ratio:4/3}.b--spot .ph img{position:absolute;inset:0}
+  .b--shelf,.b--sets{grid-column:span 12;min-height:180px}
+  .circles .c{width:84px;height:84px}.circles button{min-width:84px;font-size:13px}
+  .card__name{font-size:16px}.card__row strong{font-size:20px}.add{width:44px;height:44px}
+  .card__row s{display:none}
+  .trust{grid-template-columns:1fr}
+  .foot__grid{grid-template-columns:1fr}
+  .foot__base{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3 3 8v8l9 5 9-5V8l-9-5Z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/></symbol>
+  <!-- Logo: an open powder compact; the mirror carries the "ba" monogram -->
+  <symbol id="logo-compact" viewBox="0 0 100 100">
+    <rect x="42" y="1.5" width="16" height="8" rx="3" fill="currentColor"/>
+    <circle cx="50" cy="52" r="44" fill="none" stroke="currentColor" stroke-width="5"/>
+    <circle cx="50" cy="52" r="35" fill="currentColor" opacity=".14"/>
+    <path d="M64 25a28 28 0 0 1 12 11" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" opacity=".55"/>
+    <text x="50" y="66" text-anchor="middle" fill="currentColor" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="38" letter-spacing="-1" style="font-variation-settings:'SOFT' 100">ba</text>
+  </symbol>
+</svg>
+
+<a class="sr-only" href="#main">Skip to content</a>
+<header class="head wrap" data-header>
+  <div class="head__bar">
+    <a class="logo" href="#top" aria-label="Beauty Alley London, home">
+      <svg aria-hidden="true"><use href="#logo-compact"/></svg>
+      <span class="logo__word"><b>beauty alley</b><span>LONDON</span></span>
+    </a>
+    <nav class="nav" aria-label="Main"><a href="#shop">Shop all</a><a href="#routine">Routines</a><a href="#bundle">Bundles</a><a href="#shop">Brands</a></nav>
+    <div class="tools">
+      <div class="ba-search">
+        <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <label class="sr-only" for="q">Search products</label>
+        <input id="q" type="search" placeholder="Search 24 pieces" autocomplete="off" data-search aria-expanded="false" aria-controls="q-results">
+        <ul id="q-results" data-search-results hidden></ul>
+      </div>
+      <button class="bagbtn" data-open-bag aria-label="Open bag"><span class="lbl">Bag</span><span data-bag-count>0</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap" id="top">
+    <div class="bento">
+      <div class="b b--main" data-reveal>
+        <span class="pill"><i></i>Authentic · brand new · sealed</span>
+        <h1>Good skin, <em>good prices.</em></h1>
+        <p>Elemis, Clinique, Licorne and Christophe Robin, for a fraction of the counter price. Sent from London.</p>
+        <div><a class="btn btn--ink" href="#shop">Shop all 24 pieces <span class="arr"><svg class="ico" style="width:16px"><use href="#i-arrow"/></svg></span></a></div>
+        <div class="stats">
+          <div class="stat"><strong data-count="735">735</strong><span>eBay ratings</span></div>
+          <div class="stat"><strong data-count="100" data-suf="%">100%</strong><span>positive</span></div>
+          <div class="stat"><strong>£3.31</strong><span>prices from</span></div>
+        </div>
+        <div class="blob" aria-hidden="true"><img src="assets/img/cream.webp" alt="" width="1600" height="1600" fetchpriority="high"></div>
+      </div>
+      <article class="b b--spot" data-reveal>
+        <div class="ph"><img src="assets/p/clinique.webp" alt="Clinique Superdefense SPF 25 moisturiser" width="675" height="900"></div>
+        <div class="meta">
+          <span class="save">71% under RRP</span>
+          <h2>Superdefense SPF 25</h2>
+          <span class="brand">Clinique · Day moisturiser</span>
+          <div class="pr"><strong>£16.15</strong><s>£55</s></div>
+          <button class="btn btn--ink" type="button" data-add="clinique">Add to bag</button>
+        </div>
+      </article>
+      <a class="b b--shelf" href="#shop" data-reveal data-jump="under-5">
+        <span class="go" aria-hidden="true"><svg class="ico" style="width:18px"><use href="#i-up"/></svg></span>
+        <div><span class="pill" style="background:rgba(255,255,255,.6)">The £5 shelf</span></div>
+        <div><h3>Treats under a fiver</h3>
+        <div class="thumbs" style="margin-top:16px"><img src="assets/p/liner.webp" alt="" width="64" height="64"><img src="assets/p/liptrio.webp" alt="" width="64" height="64"><img src="assets/p/foundation.webp" alt="" width="64" height="64"><img src="assets/p/glowdrops.webp" alt="" width="64" height="64"></div></div>
+      </a>
+      <a class="b b--sets" href="#bundle" data-reveal>
+        <span class="go" aria-hidden="true"><svg class="ico" style="width:18px"><use href="#i-up"/></svg></span>
+        <svg class="ico" style="width:34px;height:34px;color:#5B4C8A"><use href="#i-sparkle"/></svg>
+        <div><h3>Gift sets</h3><p style="margin:6px 0 0;font-size:14px;color:#4B4168">3 sets · from £10.80</p></div>
+      </a>
+    </div>
+
+    <div class="circles" data-chips-for="g3" role="group" aria-label="Shop by category">
+      <button type="button" data-chip="all" aria-pressed="true"><span class="c c--all">All</span><span>Everything</span></button>
+      <button type="button" data-chip="skin" aria-pressed="false"><span class="c"><img src="assets/p/papaya.webp" alt="" width="112" height="112"></span><span>Skincare</span></button>
+      <button type="button" data-chip="makeup" aria-pressed="false"><span class="c"><img src="assets/p/liptrio.webp" alt="" width="112" height="112"></span><span>Make-up</span></button>
+      <button type="button" data-chip="hair" aria-pressed="false"><span class="c"><img src="assets/p/crmask.webp" alt="" width="112" height="112"></span><span>Hair</span></button>
+      <button type="button" data-chip="body" aria-pressed="false"><span class="c"><img src="assets/p/byron.webp" alt="" width="112" height="112"></span><span>Body</span></button>
+      <button type="button" data-chip="sets" aria-pressed="false"><span class="c"><img src="assets/p/lancaster.webp" alt="" width="112" height="112"></span><span>Sets</span></button>
+      <button type="button" data-chip="under-5" aria-pressed="false"><span class="c"><img src="assets/p/liner.webp" alt="" width="112" height="112"></span><span>Under £5</span></button>
+      <button type="button" data-chip="deals" aria-pressed="false"><span class="c"><img src="assets/p/eyeko.webp" alt="" width="112" height="112"></span><span>Top savings</span></button>
+    </div>
+  </section>
+
+  <section class="sec" id="shop" style="padding-top:40px">
+    <div class="wrap">
+      <div class="grid" id="g3" data-grid data-filter="all" data-limit="12"></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="routine">
+    <div class="routine">
+      <div class="routine__l" data-reveal>
+        <span class="pill" style="background:rgba(255,255,255,.1);color:#EEF2EC;align-self:start"><i style="background:#A9D3BF"></i>Routine builder</span>
+        <h2 style="margin-top:22px">Three steps to <em>your glow.</em></h2>
+        <p data-tab-copy>Brighten with vitamin C, prime with a glow, finish with a cream highlight.</p>
+        <div class="tabs" role="tablist" aria-label="Choose a routine" data-tabs-for="rt">
+          <button role="tab" aria-selected="true" data-filter="ids:superc,glowdrops,comet" data-copy="Brighten with vitamin C, prime with a glow, finish with a cream highlight.">Glow</button>
+          <button role="tab" aria-selected="false" tabindex="-1" data-filter="ids:licorne,veggie,crmask" data-copy="Tone, mask and treat your hair — a full hydration reset for under £50.">Hydrate</button>
+          <button role="tab" aria-selected="false" tabindex="-1" data-filter="ids:bueno,skimono,lipmask" data-copy="Under-eye patches, more patches and a pomegranate lip mask. Wake up looking rested.">De-puff</button>
+          <button role="tab" aria-selected="false" tabindex="-1" data-filter="ids:papaya,clinique,monu" data-copy="Exfoliate, protect with SPF 25, then seal it in with a firming balm.">Protect</button>
+        </div>
+        <div class="routine__sum"><div><span>Routine total</span><strong data-routine-total>£0.00</strong></div><button class="btn" type="button" data-add-routine>Add all three</button></div>
+      </div>
+      <div class="routine__r" id="rt" data-grid data-card="step" data-filter="ids:superc,glowdrops,comet" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="bundle">
+    <div class="bundle">
+      <div class="bundle__img" data-reveal><img src="assets/p/bundle60.webp" alt="A 60-piece mixed bundle of branded beauty products laid out on a play mat" loading="lazy" width="675" height="900"></div>
+      <div class="bundle__copy" data-reveal>
+        <span class="pill" style="align-self:start"><i></i>Bundle of the week</span>
+        <h2>Sixty pieces. <em>One box.</em></h2>
+        <p>A mixed haul of branded skincare, make-up and minis — all brand new. Perfect for gifting, stocking-fillers or a very good bathroom shelf.</p>
+        <div class="bundle__nums"><div><strong>60</strong><span>pieces</span></div><div><strong>£3.48</strong><span>per piece</span></div><div><strong>£208.70</strong><span>the lot</span></div></div>
+        <div><button class="btn btn--ink" type="button" data-add="bundle60">Add the bundle</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="trust">
+      <div data-reveal><svg class="ico"><use href="#i-shield"/></svg><h3>100% authentic</h3><p>Genuine branded stock. Never testers, never copies.</p></div>
+      <div data-reveal><svg class="ico"><use href="#i-box"/></svg><h3>Brand new &amp; sealed</h3><p>Exactly as the brand packed it.</p></div>
+      <div data-reveal><svg class="ico"><use href="#i-truck"/></svg><h3>Sent from London</h3><p>Packed with care, posted UK-wide.</p></div>
+      <div data-reveal><svg class="ico"><use href="#i-sparkle"/></svg><h3>735 happy ratings</h3><p>100% positive feedback on eBay.</p></div>
+    </div>
+    <div class="join" id="join" data-reveal>
+      <h2>New drops, <em>first.</em></h2>
+      <div>
+        <form data-newsletter novalidate>
+          <label class="sr-only" for="em">Email address</label>
+          <input id="em" type="email" required placeholder="you@email.com" autocomplete="email">
+          <button class="btn btn--ink" type="submit">Join</button>
+        </form>
+        <p class="note" data-done hidden><b>Lovely — you're in.</b></p>
+        <p class="note">One short email when something new lands.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div><a class="logo" href="#top"><svg aria-hidden="true"><use href="#logo-compact"/></svg><span class="logo__word"><b>beauty alley</b><span>LONDON</span></span></a>
+        <p style="color:var(--muted);max-width:300px;margin-top:18px;font-size:15px">Good skin, good prices. Authentic beauty, brand new and sealed.</p></div>
+      <div><h3>Shop</h3><ul><li><a href="#shop">Shop all</a></li><li><a href="#routine">Routines</a></li><li><a href="#bundle">Bundles</a></li></ul></div>
+      <div><h3>Help</h3><ul><li><a href="#">Delivery</a></li><li><a href="#">Returns</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div><h3>Social</h3><ul><li><a href="#">Instagram</a></li><li><a href="#">TikTok</a></li><li><a href="#">eBay shop</a></li></ul></div>
+    </div>
+    <div class="foot__base"><span>© 2026 Beauty Alley London</span><span>Concept 3 · Compact</span></div>
+  </div>
+</footer>
+
+<div id="bag" class="bag" hidden role="dialog" aria-modal="true" aria-labelledby="bag-title">
+  <div class="bag__scrim" data-close-bag></div>
+  <aside class="bag__panel" style="border-radius:28px 0 0 28px">
+    <div class="bag__head"><h2 id="bag-title">Your bag</h2><button class="bag__close" data-close-bag aria-label="Close bag"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <div class="bag__ship"><div class="bag__progress"><span></span></div><p class="bag__free"></p></div>
+    <ul class="bag__lines"></ul>
+    <div class="bag__foot"><div class="bag__sum"><span>Subtotal</span><strong class="bag__total">£0.00</strong></div><button class="bag__checkout" type="button">Checkout</button><p class="bag__note">Authentic · Brand new · Sealed</p></div>
+  </aside>
+</div>
+
+<script src="assets/products.js"></script>
+<script src="assets/bag.js"></script>
+<script src="assets/shop.js"></script>
+<script>
+var TINT = { skin: 'var(--sage)', makeup: 'var(--peach)', hair: 'var(--lilac)', body: 'var(--butter)', sets: 'var(--sky)' };
+function card(p, i, h, step) {
+  var s = h.save(p);
+  return '<article class="card">' + (step ? '<span class="step">' + (i + 1) + '</span>' : '') +
+    '<div class="card__media" style="--t:' + TINT[p.cat] + '"><img src="' + h.img(p) + '" alt="' + h.esc(p.brand + ' ' + p.name) + '" loading="lazy" width="675" height="900">' +
+    '<span class="card__chip' + (s ? ' card__chip--save' : '') + '">' + (s ? '−' + s + '%' : h.esc(h.CAT[p.cat])) + '</span>' +
+    '<button class="wish" type="button" data-wish aria-pressed="false" aria-label="Save ' + h.esc(p.name) + '"><svg class="ico" style="width:19px"><use href="#i-heart"/></svg></button></div>' +
+    '<div class="card__body"><p class="card__brand">' + h.esc(p.brand) + '</p><h3 class="card__name">' + h.esc(p.name) + '</h3>' +
+    '<div class="card__row"><span><strong>' + h.money(p.price) + '</strong>' + (p.rrp ? '<s>£' + p.rrp + '</s>' : '') + '</span>' +
+    '<button class="add" type="button" data-add="' + p.id + '" aria-label="Add ' + h.esc(p.name) + ' to bag"><svg class="ico"><use href="#i-plus"/></svg></button></div></div></article>';
+}
+var shop = BAShop.init({
+  key: 'compact',
+  emptyText: 'Empty for now. The £5 shelf is a good place to start.',
+  card: function (p, i, h) { return card(p, i, h, false); },
+  cards: { step: function (p, i, h) { return card(p, i, h, true); } }
+});
+// routine builder: live total + add all three
+(function () {
+  var rt = document.getElementById('rt'), out = document.querySelector('[data-routine-total]');
+  function ids() { return rt.getAttribute('data-filter').slice(4).split(','); }
+  function total() { out.textContent = BAShop.money(ids().reduce(function (t, id) { return t + BAShop.byId[id].price; }, 0)); }
+  total();
+  document.querySelector('[data-tabs-for=rt]').addEventListener('click', function () { setTimeout(total, 0); });
+  document.querySelector('[data-add-routine]').addEventListener('click', function () {
+    ids().forEach(function (id) { shop.bag.add(id); });
+    shop.say('Routine added — 3 pieces in your bag');
+  });
+  // arrow keys between tabs
+  var tabs = document.querySelectorAll('[data-tabs-for=rt] [role=tab]');
+  tabs.forEach(function (t, i) { t.addEventListener('keydown', function (e) {
+    var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+    var n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); n.click();
+  }); });
+  // £5 shelf tile pre-filters the grid
+  document.querySelector('[data-jump]').addEventListener('click', function () {
+    var c = document.querySelector('.circles [data-chip="' + this.getAttribute('data-jump') + '"]'); if (c) c.click();
+  });
+})();
+</script>
+</body>
+</html>
